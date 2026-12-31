@@ -22,6 +22,7 @@ public partial class SettingsWindow : Window
         _previsualizar = previsualizar;
         CriarPaleta(CoresTexto, CorTexto);
         CriarPaleta(CoresFundo, CorFundo, true);
+        Rolagem.MaxHeight = SystemParameters.WorkArea.Height - 60;
         Preencher();
         Arranque.IsChecked = Settings.IniciaComWindows;
 
@@ -29,7 +30,7 @@ public partial class SettingsWindow : Window
         CorFundo.TextChanged += (_, _) => Ler();
         foreach (var barra in new[] { Opacidade, TamanhoHora, TamanhoData })
             barra.ValueChanged += (_, _) => Ler();
-        foreach (var caixa in new[] { Sombra, SempreVisivel, Bloqueado })
+        foreach (var caixa in new[] { Segundos, Sombra, SempreVisivel, Bloqueado })
             caixa.Click += (_, _) => Ler();
     }
 
@@ -63,6 +64,7 @@ public partial class SettingsWindow : Window
         Opacidade.Value = Config.OpacidadeFundo;
         TamanhoHora.Value = Config.TamanhoHora;
         TamanhoData.Value = Config.TamanhoData;
+        Segundos.IsChecked = Config.MostrarSegundos;
         Sombra.IsChecked = Config.Sombra;
         SempreVisivel.IsChecked = Config.SempreVisivel;
         Bloqueado.IsChecked = Config.Bloqueado;
@@ -78,6 +80,7 @@ public partial class SettingsWindow : Window
         Config.OpacidadeFundo = Opacidade.Value;
         Config.TamanhoHora = TamanhoHora.Value;
         Config.TamanhoData = TamanhoData.Value;
+        Config.MostrarSegundos = Segundos.IsChecked == true;
         Config.Sombra = Sombra.IsChecked == true;
         Config.SempreVisivel = SempreVisivel.IsChecked == true;
         Config.Bloqueado = Bloqueado.IsChecked == true;
@@ -105,6 +108,8 @@ public partial class SettingsWindow : Window
         Guardado = true;
         Close();
     }
+
+    private void AbrirSobre(object sender, RoutedEventArgs e) => new AboutWindow { Owner = this }.ShowDialog();
 
     private void Cancelar(object sender, RoutedEventArgs e) => Close();
 }

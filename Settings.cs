@@ -11,6 +11,7 @@ public class Settings
     public double OpacidadeFundo { get; set; } = 0;
     public double TamanhoHora { get; set; } = 96;
     public double TamanhoData { get; set; } = 32;
+    public bool MostrarSegundos { get; set; } = true;
     public bool SempreVisivel { get; set; }
     public bool Bloqueado { get; set; }
     public bool Sombra { get; set; } = true;

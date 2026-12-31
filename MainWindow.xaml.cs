@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer _temporizador = new() { Interval = TimeSpan.FromMilliseconds(200) };
     private Settings _config = Settings.Carregar();
     private SettingsWindow? _janelaConfig;
+    private bool _mostrarSegundos = true;
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern IntPtr FindWindow(string classe, string? titulo);
@@ -37,12 +38,15 @@ public partial class MainWindow : Window
     private void Atualizar()
     {
         var agora = DateTime.Now;
-        Hora.Text = agora.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
+        Hora.Text = agora.ToString(_mostrarSegundos ? "HH:mm:ss" : "HH:mm", CultureInfo.InvariantCulture);
         Data.Text = agora.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
     }
 
     public void Aplicar(Settings config)
     {
+        _mostrarSegundos = config.MostrarSegundos;
+        Atualizar();
+
         var texto = new SolidColorBrush(Cor(config.CorTexto, Colors.White));
         Hora.Foreground = texto;
         Data.Foreground = texto;
@@ -132,6 +136,8 @@ public partial class MainWindow : Window
         _janelaConfig.Show();
         _janelaConfig.Activate();
     }
+
+    private void AbrirSobre(object sender, RoutedEventArgs e) => new AboutWindow().ShowDialog();
 
     private void Sair(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
 }
